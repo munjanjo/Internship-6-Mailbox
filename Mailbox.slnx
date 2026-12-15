@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Mailbox.Data/Mailbox.Data.csproj" />
+  <Project Path="Mailbox.Domain/Mailbox.Domain.csproj" />
+  <Project Path="Mailbox.Presentation/Mailbox.Presentation.csproj" />
+</Solution>
