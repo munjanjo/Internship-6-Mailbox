@@ -2,72 +2,104 @@ namespace Mailbox.Presentation;
 
 using Mailbox.Data;
 using Mailbox.Domain.Services;
+using Mailbox.Domain.Helpers;
 public static class AuthMenu
 {
 
     public static void Print(AuthService authService)
     {
-        Console.Clear();
+
         while (true)
         {
+            Console.Clear();
             System.Console.WriteLine("Odaberi jednu od opcija:");
             System.Console.WriteLine("1) Login");
             System.Console.WriteLine("2) Register");
             System.Console.WriteLine("3) Exit");
             int.TryParse(Console.ReadLine(), out int choice);
-            if (choice == 1)
+            switch (choice)
             {
-                Console.Write("Email: ");
-                string email = Console.ReadLine() ?? "";
-                Console.Write("Lozinka: ");
-                string password = Console.ReadLine() ?? "";
-                User? user = authService.Login(email, password);
-                if (user != null)
-                {
-                    System.Console.WriteLine("Prijava je uspjesna!");
-                }
-                else
-                {
-                    System.Console.WriteLine("Pogresan mail ili lozinka!(Pricekaj 30s)");
-                    Thread.Sleep(30000);
-                }
+                case 1:
+                    Login(authService);
+                    break;
+                case 2:
+                    Register(authService);
+                    break;
+                case 3:
+                    System.Console.WriteLine("Izlaz iz aplikacije.");
+                    return;
+                default:
+                    System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");
+                    System.Console.WriteLine("Pristisni bilo koju tipku...");
+                    Console.ReadKey();
+                    break;
+            }
+        }
+    }
+
+    private static void Login(AuthService authService)
+    {
+        while (true)
+        {
+            Console.Write("Email: ");
+            string email = Console.ReadLine() ?? "";
+            if (email == "")
+            {
+                return;
+            }
+            Console.Write("Lozinka: ");
+            string password = Console.ReadLine() ?? "";
+            User? user = authService.Login(email, password);
+            if (user != null)
+            {
+                System.Console.WriteLine("Prijava je uspjesna!");
                 System.Console.WriteLine("Pristisni bilo koju tipku...");
                 Console.ReadKey();
-
-            }
-            else if (choice == 2)
-            {
-                Console.Write("Ime: ");
-                string firstName = Console.ReadLine() ?? "";
-                Console.Write("Prezime: ");
-                string lastName = Console.ReadLine() ?? "";
-                Console.Write("Email: ");
-                string email = Console.ReadLine() ?? "";
-                Console.Write("Lozinka: ");
-                string password = Console.ReadLine() ?? "";
-                Console.Write("Potvrdi lozinku: ");
-                string confirmPassword = Console.ReadLine() ?? "";
-                string? error = authService.Register(firstName, lastName, email, password, confirmPassword);
-                if (error != null)
-                {
-                    System.Console.WriteLine(error);
-                }
-                else
-                {
-                    System.Console.WriteLine("Registracija uspjesna!");
-                }
-                System.Console.WriteLine("Pristisni bilo koju tipku...");
-                Console.ReadKey();
-
-            }
-            else if (choice == 3)
-            {
-                break;
+                MainMenu.Print(user);
+                return;
             }
             else
             {
-                System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");
+                System.Console.WriteLine("Pogresan mail ili lozinka!(Pricekaj 30s)");
+                Thread.Sleep(30000);
             }
+            System.Console.WriteLine("Pristisni bilo koju tipku...");
+            Console.ReadKey();
         }
+    }
+
+    private static void Register(AuthService authService)
+    {
+        Console.Write("Ime: ");
+        string firstName = Console.ReadLine() ?? "";
+        Console.Write("Prezime: ");
+        string lastName = Console.ReadLine() ?? "";
+        Console.Write("Email: ");
+        string email = Console.ReadLine() ?? "";
+        Console.Write("Lozinka: ");
+        string password = Console.ReadLine() ?? "";
+        Console.Write("Potvrdi lozinku: ");
+        string confirmPassword = Console.ReadLine() ?? "";
+        string captcha = CaptchaGenerator.Generate();
+        System.Console.WriteLine($"Rijesi captcha (prepisi u konzoli) {captcha}");
+        string captchaInput = Console.ReadLine() ?? "";
+        if (captcha != captchaInput)
+        {
+            System.Console.WriteLine("Captcha je krivo prepisana!");
+            System.Console.WriteLine("Registracija nije uspjela!");
+            return;
+        }
+        string? error = authService.Register(firstName, lastName, email, password, confirmPassword);
+        if (error != null)
+        {
+            System.Console.WriteLine(error);
+            System.Console.WriteLine("Registracija nije uspjela!");
+        }
+        else
+        {
+            System.Console.WriteLine("Registracija uspjesna!");
+        }
+        System.Console.WriteLine("Pristisni bilo koju tipku...");
+        Console.ReadKey();
     }
 }
