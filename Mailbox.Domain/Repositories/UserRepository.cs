@@ -7,4 +7,9 @@ public class UserRepository(MailboxDbContext dbContext)
     {
         return dbContext.Users.FirstOrDefault(u => u.Email == email.ToLower());
     }
+    public void Add(User user)
+    {
+        dbContext.Users.Add(user);
+        dbContext.SaveChanges();
+    }
 }

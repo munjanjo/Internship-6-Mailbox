@@ -1,3 +1,4 @@
+
 using Mailbox.Data;
 using Mailbox.Domain.Repositories;
 using BC = BCrypt.Net.BCrypt;
@@ -19,5 +20,52 @@ public class AuthService(UserRepository userRepository)
             return user;
         }
         return null;
+    }
+    public string? Register(string firstName, string lastName, string email, string password, string confirmPassword)
+    {
+        if (userRepository.GetUserByEmail(email) != null)
+            return "Korisnik s tim emailom već postoji!";
+        if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+        {
+            return "Ime i prezime nesmiju biti prazni";
+        }
+        if (!IsValidEmail(email))
+        {
+            return "Email nije u ispravnom formatu!";
+        }
+        if (password != confirmPassword)
+        {
+            return "Lozinke nisu jednake";
+        }
+        if (password.Length < 8 || !password.Any(char.IsLetter) || !password.Any(char.IsDigit))
+        {
+            return "Lozinka mora biti najmanje 8 znakova duljine, te najmanje 1 slovo i 1 broj!";
+        }
+        User user = new User
+        {
+            FirstName = firstName,
+            LastName = lastName,
+            Email = email.ToLower(),
+            PasswordHash = BC.HashPassword(password)
+        };
+        userRepository.Add(user);
+        return null;
+
+    }
+    public static bool IsValidEmail(string email)
+    {
+        string[] parts = email.Split('@');
+        if (parts.Length != 2 || parts[0].Length < 1)
+            return false;
+
+        string domain = parts[1];
+        int dot = domain.LastIndexOf('.');
+        if (dot == -1)
+            return false;
+
+        string name = domain.Substring(0, dot);
+        string ending = domain.Substring(dot + 1);
+
+        return name.Length >= 2 && ending.Length >= 3;
     }
 }

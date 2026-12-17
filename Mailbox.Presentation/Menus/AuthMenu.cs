@@ -28,7 +28,8 @@ public static class AuthMenu
                 }
                 else
                 {
-                    System.Console.WriteLine("Pogresan mail ili lozinka!");
+                    System.Console.WriteLine("Pogresan mail ili lozinka!(Pricekaj 30s)");
+                    Thread.Sleep(30000);
                 }
                 System.Console.WriteLine("Pristisni bilo koju tipku...");
                 Console.ReadKey();

@@ -1,7 +1,8 @@
 using Mailbox.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-
+using Mailbox.Domain.Repositories;
+using Mailbox.Domain.Services;
 namespace Mailbox.Domain.Factories;
 
 public static class DbContext
@@ -21,5 +22,9 @@ public static class DbContext
     {
         var options = CreateDbContextOptions();
         return new MailboxDbContext(options);
+    }
+    public static AuthService CreateAuthService()
+    {
+        return new AuthService(new UserRepository(CreateDbContext()));
     }
 }
