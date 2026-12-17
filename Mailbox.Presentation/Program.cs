@@ -1,2 +1,3 @@
 ﻿using Mailbox.Presentation;
-AuthMenu.Print();
+using Mailbox.Domain.Factories;
+AuthMenu.Print(DbContext.CreateAuthService());
