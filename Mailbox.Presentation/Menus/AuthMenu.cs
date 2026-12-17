@@ -87,6 +87,8 @@ public static class AuthMenu
         {
             System.Console.WriteLine("Captcha je krivo prepisana!");
             System.Console.WriteLine("Registracija nije uspjela!");
+            System.Console.WriteLine("Pristisni bilo koju tipku...");
+            Console.ReadKey();
             return;
         }
         string? error = authService.Register(firstName, lastName, email, password, confirmPassword);
