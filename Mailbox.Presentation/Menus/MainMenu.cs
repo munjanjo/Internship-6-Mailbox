@@ -5,7 +5,7 @@ using Mailbox.Domain.Services;
 
 public static class MainMenu
 {
-    public static void Print(User user, FolderService folderService)
+    public static void Print(User user, FolderService folderService, UserMailService userMailService)
     {
         while (true)
         {
@@ -24,7 +24,7 @@ public static class MainMenu
             switch (choice)
             {
                 case 1:
-                    MailMenu.Print(user, folderService);
+                    MailMenu.Print(user, folderService, userMailService);
                     break;
                 case 2:
                     break;

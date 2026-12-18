@@ -31,4 +31,9 @@ public static class DbContext
     {
         return new FolderService(new FolderRepository(CreateDbContext()));
     }
+    public static UserMailService CreateUserMailService()
+    {
+        return new UserMailService(new UserMailRepository(CreateDbContext()));
+    }
+
 }

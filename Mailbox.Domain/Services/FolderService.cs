@@ -1,5 +1,4 @@
 using Mailbox.Data;
-using Mailbox.Domain.Factories;
 using Mailbox.Domain.Repositories;
 
 

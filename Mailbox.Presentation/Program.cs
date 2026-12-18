@@ -1,4 +1,4 @@
 ﻿using Mailbox.Presentation;
 using Mailbox.Domain.Factories;
 using Mailbox.Domain.Services;
-AuthMenu.Print(DbContext.CreateAuthService(), DbContext.CreateFolderService());
+AuthMenu.Print(DbContext.CreateAuthService(), DbContext.CreateFolderService(), DbContext.CreateUserMailService());
