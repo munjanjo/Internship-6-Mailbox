@@ -20,7 +20,7 @@ public class MailboxDbContext(DbContextOptions<MailboxDbContext> options) : DbCo
 
         modelBuilder.Entity<Folder>().HasIndex(f => new { f.UserId, f.Name }).IsUnique();
         modelBuilder.Entity<Folder>().Property(f => f.Name).IsRequired().HasMaxLength(50);
-        modelBuilder.Entity<Folder>().HasOne(f => f.User).WithMany().HasForeignKey(f => f.UserId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<Folder>().HasOne(f => f.User).WithMany(u => u.Folders).HasForeignKey(f => f.UserId).OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Mail>().Property(m => m.Title).IsRequired().HasMaxLength(100);
         modelBuilder.Entity<Mail>().Property(m => m.Text).IsRequired();

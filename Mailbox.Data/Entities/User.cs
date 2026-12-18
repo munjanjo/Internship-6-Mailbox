@@ -9,4 +9,5 @@ public class User : BaseEntity
     public string PasswordHash { get; set; } = null!;
 
     public UserRole Role { get; set; } = UserRole.User;
+    public ICollection<Folder> Folders { get; set; } = [];
 }

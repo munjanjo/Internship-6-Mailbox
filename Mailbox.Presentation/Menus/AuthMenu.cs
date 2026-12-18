@@ -6,7 +6,7 @@ using Mailbox.Domain.Helpers;
 public static class AuthMenu
 {
 
-    public static void Print(AuthService authService)
+    public static void Print(AuthService authService, FolderService folderService)
     {
 
         while (true)
@@ -20,7 +20,7 @@ public static class AuthMenu
             switch (choice)
             {
                 case 1:
-                    Login(authService);
+                    Login(authService, folderService);
                     break;
                 case 2:
                     Register(authService);
@@ -37,7 +37,7 @@ public static class AuthMenu
         }
     }
 
-    private static void Login(AuthService authService)
+    private static void Login(AuthService authService, FolderService folderService)
     {
         while (true)
         {
@@ -55,7 +55,7 @@ public static class AuthMenu
                 System.Console.WriteLine("Prijava je uspjesna!");
                 System.Console.WriteLine("Pristisni bilo koju tipku...");
                 Console.ReadKey();
-                MainMenu.Print(user);
+                MainMenu.Print(user, folderService);
                 return;
             }
             else

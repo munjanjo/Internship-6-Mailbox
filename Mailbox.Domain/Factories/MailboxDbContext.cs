@@ -27,4 +27,8 @@ public static class DbContext
     {
         return new AuthService(new UserRepository(CreateDbContext()));
     }
+    public static FolderService CreateFolderService()
+    {
+        return new FolderService(new FolderRepository(CreateDbContext()));
+    }
 }

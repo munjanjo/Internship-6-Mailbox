@@ -46,7 +46,13 @@ public class AuthService(UserRepository userRepository)
             FirstName = firstName,
             LastName = lastName,
             Email = email.ToLower(),
-            PasswordHash = BC.HashPassword(password)
+            PasswordHash = BC.HashPassword(password),
+            Folders = [
+                new Folder { Name = "Inbox", Type = FolderType.Inbox },
+                new Folder { Name = "Poslano", Type = FolderType.Poslano },
+                new Folder { Name = "Oznaceno", Type = FolderType.Oznaceno },
+                new Folder { Name = "Smece", Type = FolderType.Smece }
+            ]
         };
         userRepository.Add(user);
         return null;

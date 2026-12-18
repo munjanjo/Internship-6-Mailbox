@@ -1,9 +1,11 @@
 namespace Mailbox.Presentation;
 
 using Mailbox.Data;
+using Mailbox.Domain.Services;
+
 public static class MainMenu
 {
-    public static void Print(User user)
+    public static void Print(User user, FolderService folderService)
     {
         while (true)
         {
@@ -22,6 +24,7 @@ public static class MainMenu
             switch (choice)
             {
                 case 1:
+                    MailMenu.Print(user, folderService);
                     break;
                 case 2:
                     break;
