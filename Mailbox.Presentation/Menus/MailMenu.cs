@@ -39,8 +39,7 @@ public static class MailMenu
                 default:
                     if (int.TryParse(input, out int choice) && choice >= 1 && choice <= folders.Count)
                     {
-                        Folder selectedFolder = folders[choice - 1];
-
+                        FolderMenu.PrintFolderMails(user, folders[choice - 1], userMailService);
                     }
                     else
                     {

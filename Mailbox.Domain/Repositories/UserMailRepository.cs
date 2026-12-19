@@ -1,4 +1,5 @@
 using Mailbox.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Mailbox.Domain.Repositories;
 
@@ -15,6 +16,15 @@ public class UserMailRepository(MailboxDbContext dbContext)
     public int CountFlaggedMails(int userId)
     {
         return dbContext.UserMails.Count(um => um.UserId == userId && !um.IsDeleted && um.IsFlagged);
+    }
+    public List<UserMail> GetUserMails(int folderId, int userId)
+    {
+        return dbContext.UserMails
+        .Include(um => um.Mail)
+        .ThenInclude(m => m.Sender)
+        .Where(um => um.UserId == userId && um.FolderId == folderId && !um.IsDeleted)
+        .OrderByDescending(um => um.Mail.CreatedAt)
+        .ToList();
     }
 
 }
