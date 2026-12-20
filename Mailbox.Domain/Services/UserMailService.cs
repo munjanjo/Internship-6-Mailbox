@@ -21,6 +21,16 @@ public class UserMailService(UserMailRepository userMailRepository)
     }
     public List<UserMail> GetAllUserMails(Folder folder, User user)
     {
-        return userMailRepository.GetUserMails(folder.Id, user.Id);
+        if (folder.Type == FolderType.Oznaceno)
+            return userMailRepository.GetFlaggedUserMails(user.Id);
+        else
+            return userMailRepository.GetUserMails(folder.Id, user.Id);
+    }
+    public List<User> GetReceivers(Mail mail)
+    {
+        return mail.UserMails
+            .Where(um => !um.IsSender)
+            .Select(um => um.User)
+            .ToList();
     }
 }

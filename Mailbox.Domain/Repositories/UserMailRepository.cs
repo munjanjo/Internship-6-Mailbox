@@ -21,10 +21,23 @@ public class UserMailRepository(MailboxDbContext dbContext)
     {
         return dbContext.UserMails
         .Include(um => um.Mail)
-        .ThenInclude(m => m.Sender)
+            .ThenInclude(m => m.Sender)
+        .Include(um => um.Mail)
+            .ThenInclude(m => m.UserMails)
+            .ThenInclude(copy => copy.User)
         .Where(um => um.UserId == userId && um.FolderId == folderId && !um.IsDeleted)
         .OrderByDescending(um => um.Mail.CreatedAt)
         .ToList();
     }
+    public List<UserMail> GetFlaggedUserMails(int userId)
+    {
+        return dbContext.UserMails
+        .Include(um => um.Mail)
+        .ThenInclude(m => m.Sender)
+        .Where(um => um.UserId == userId && !um.IsDeleted && um.IsFlagged)
+        .OrderByDescending(um => um.Mail.CreatedAt)
+        .ToList();
+    }
+
 
 }

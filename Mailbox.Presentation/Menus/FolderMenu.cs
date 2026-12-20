@@ -13,7 +13,20 @@ public static class FolderMenu
         {
             Mail mail = um.Mail;
             string unread = um.IsRead ? " " : "*";
-            System.Console.WriteLine($"{um.Id}-{mail.Sender.FirstName} {mail.Sender.LastName} - {mail.Title} - {mail.CreatedAt} {unread}");
+            string person;
+
+            if (folder.Type == FolderType.Poslano)
+            {
+                List<User> receivers = userMailService.GetReceivers(mail);
+                person = string.Join(", ", receivers.Select(r => $"{r.FirstName} {r.LastName}"));
+            }
+            else
+            {
+                person = $"{mail.Sender.FirstName} {mail.Sender.LastName}";
+            }
+
+            System.Console.WriteLine($"{um.Id} - {person} - {mail.Title} - {mail.CreatedAt.ToLocalTime():dd.MM.yyyy. HH:mm} {unread}");
+
         }
         System.Console.WriteLine("Pritisni bilo koju tipku...");
         Console.ReadKey();
