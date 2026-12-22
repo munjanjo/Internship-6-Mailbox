@@ -33,4 +33,12 @@ public class UserMailService(UserMailRepository userMailRepository)
             .Select(um => um.User)
             .ToList();
     }
+    public UserMail? GetUserMail(int userMailId, int userId)
+    {
+        return userMailRepository.GetUserMail(userMailId, userId);
+    }
+    public void MarkAsRead(UserMail userMail)
+    {
+        userMailRepository.MarkAsRead(userMail);
+    }
 }

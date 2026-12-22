@@ -33,10 +33,22 @@ public class UserMailRepository(MailboxDbContext dbContext)
     {
         return dbContext.UserMails
         .Include(um => um.Mail)
-        .ThenInclude(m => m.Sender)
+            .ThenInclude(m => m.Sender)
+        .Include(um => um.Mail)
+            .ThenInclude(m => m.UserMails)
+            .ThenInclude(copy => copy.User)
         .Where(um => um.UserId == userId && !um.IsDeleted && um.IsFlagged)
         .OrderByDescending(um => um.Mail.CreatedAt)
         .ToList();
+    }
+    public UserMail? GetUserMail(int userMailId, int userId)
+    {
+        return dbContext.UserMails.FirstOrDefault(um => um.Id == userMailId && um.UserId == userId);
+    }
+    public void MarkAsRead(UserMail userMail)
+    {
+        userMail.IsRead = true;
+        dbContext.SaveChanges();
     }
 
 

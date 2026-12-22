@@ -7,28 +7,54 @@ public static class FolderMenu
 {
     public static void PrintFolderMails(User user, Folder folder, UserMailService userMailService)
     {
-        Console.Clear();
-        List<UserMail> userMails = userMailService.GetAllUserMails(folder, user);
-        foreach (UserMail um in userMails)
+        while (true)
         {
-            Mail mail = um.Mail;
-            string unread = um.IsRead ? " " : "*";
-            string person;
-
-            if (folder.Type == FolderType.Poslano)
+            Console.Clear();
+            List<UserMail> userMails = userMailService.GetAllUserMails(folder, user);
+            foreach (UserMail um in userMails)
             {
-                List<User> receivers = userMailService.GetReceivers(mail);
-                person = string.Join(", ", receivers.Select(r => $"{r.FirstName} {r.LastName}"));
+                Mail mail = um.Mail;
+                string unread = um.IsRead ? " " : "*";
+                string person;
+
+                if (folder.Type == FolderType.Poslano)
+                {
+                    List<User> receivers = userMailService.GetReceivers(mail);
+                    person = string.Join(", ", receivers.Select(r => $"{r.FirstName} {r.LastName}"));
+                }
+                else
+                {
+                    person = $"{mail.Sender.FirstName} {mail.Sender.LastName}";
+                }
+
+                System.Console.WriteLine($"{um.Id} - {person} - {mail.Title} - {mail.CreatedAt.ToLocalTime():dd.MM.yyyy. HH:mm} {unread}");
             }
-            else
+
+            System.Console.WriteLine("Unesi id maila kojem zelis pristupiti (0 za povratak): ");
+            if (!int.TryParse(Console.ReadLine(), out int userMailId))
             {
-                person = $"{mail.Sender.FirstName} {mail.Sender.LastName}";
+                System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");
+                System.Console.WriteLine("Pritisni bilo koju tipku...");
+                Console.ReadKey();
+                continue;
             }
 
-            System.Console.WriteLine($"{um.Id} - {person} - {mail.Title} - {mail.CreatedAt.ToLocalTime():dd.MM.yyyy. HH:mm} {unread}");
+            if (userMailId == 0)
+            {
+                return;
+            }
 
+            UserMail? userMail = userMails.FirstOrDefault(um => um.Id == userMailId);
+            if (userMail == null)
+            {
+                System.Console.WriteLine("Ne postoji mail s tim id-em.");
+                System.Console.WriteLine("Pritisni bilo koju tipku...");
+                Console.ReadKey();
+                continue;
+            }
+
+            MailView.PrintMail(user, folder, userMail, userMailService);
         }
-        System.Console.WriteLine("Pritisni bilo koju tipku...");
-        Console.ReadKey();
     }
+
 }
