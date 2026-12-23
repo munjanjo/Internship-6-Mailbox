@@ -5,7 +5,7 @@ namespace Mailbox.Presentation;
 
 public static class FolderMenu
 {
-    public static void PrintFolderMails(User user, Folder folder, UserMailService userMailService, MailService mailService)
+    public static void PrintFolderMails(User user, Folder folder, UserMailService userMailService, MailService mailService, FolderService folderService)
     {
         while (true)
         {
@@ -53,7 +53,7 @@ public static class FolderMenu
                 continue;
             }
 
-            MailView.PrintMail(user, folder, userMail, userMailService, mailService);
+            MailView.PrintMail(user, folder, userMail, userMailService, mailService, folderService);
         }
     }
 

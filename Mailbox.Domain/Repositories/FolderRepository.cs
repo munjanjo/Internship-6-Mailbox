@@ -42,4 +42,10 @@ public class FolderRepository(MailboxDbContext dbContext)
     {
         return dbContext.Folders.First(f => f.UserId == userId && f.Type == type);
     }
+    public void ChangeFolder(int userMailId, int folderId)
+    {
+        UserMail userMail = dbContext.UserMails.First(um => um.Id == userMailId);
+        userMail.FolderId = folderId;
+        dbContext.SaveChanges();
+    }
 }

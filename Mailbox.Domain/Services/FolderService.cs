@@ -67,4 +67,20 @@ public class FolderService(FolderRepository folderRepository)
         }
         return "Nepoznata komanda!";
     }
+    public string ChangeFolder(UserMail userMail, Folder folder)
+    {
+        if (folder.Type == FolderType.Oznaceno)
+            return "Mail se ne moze premjestiti u Oznacene, koristi opciju Oznaci.";
+        if (folder.Id == userMail.FolderId)
+            return "Mail je vec u toj mapi.";
+        if (InputHelper.Confirm($"Da li zelite premjestiti mail u {folder.Name}"))
+        {
+            folderRepository.ChangeFolder(userMail.Id, folder.Id);
+            return $"Uspjesno premjesteno u mapu {folder.Name}";
+        }
+        else
+        {
+            return "Korisnik odustao.";
+        }
+    }
 }

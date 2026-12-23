@@ -3,10 +3,11 @@ namespace Mailbox.Presentation;
 using System.Text;
 using Mailbox.Data;
 using Mailbox.Domain.Services;
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
 public static class MailView
 {
-    public static void PrintMail(User user, Folder folder, UserMail userMail, UserMailService userMailService, MailService mailService)
+    public static void PrintMail(User user, Folder folder, UserMail userMail, UserMailService userMailService, MailService mailService, FolderService folderService)
     {
         Console.Clear();
         Mail mail = userMail.Mail;
@@ -18,9 +19,9 @@ public static class MailView
             people.Append($"{p.FirstName} {p.LastName} <{p.Email}> ");
         }
         System.Console.WriteLine($"Posiljatelj:{mail.Sender.FirstName} {mail.Sender.LastName} <{mail.Sender.Email}>\n{(receivers.Count == 1 ? "Primatelj: " : "Primatelji: ")} {people}\nPoslano u: {mail.CreatedAt} \n{mail.Title} \n{mail.Text}\n");
-        PrintMailOptions(mailService, user, mail.Sender, mail, userMail, userMailService);
+        PrintMailOptions(mailService, user, mail.Sender, mail, userMail, userMailService, folderService);
     }
-    public static void PrintMailOptions(MailService mailService, User sender, User receiver, Mail receivedMail, UserMail userMail, UserMailService userMailService)
+    public static void PrintMailOptions(MailService mailService, User sender, User receiver, Mail receivedMail, UserMail userMail, UserMailService userMailService, FolderService folderService)
     {
         while (true)
         {
@@ -42,9 +43,10 @@ public static class MailView
                     Console.ReadKey();
                     return;
                 case 3:
-                    break;
+                    ChangeFolder(folderService, sender, userMail);
+                    return;
                 case 4:
-                    break;
+                    return;
                 case 5:
                     return;
                 default:
@@ -54,6 +56,31 @@ public static class MailView
                     break;
             }
         }
+    }
+    public static void ChangeFolder(FolderService folderService, User user, UserMail userMail)
+    {
+        Console.Clear();
+        System.Console.WriteLine("Odaberi mapu.");
+        List<Folder> folders = folderService.GetFolders(user.Id);
+        for (int i = 0; i < folders.Count(); i++)
+        {
+            System.Console.WriteLine($"{i + 1}) {folders[i].Name}");
+        }
+        System.Console.WriteLine("0) Povratak");
+        int choice;
+        while (true)
+        {
+            string input = Console.ReadLine() ?? "";
+            if (int.TryParse(input, out choice) && choice == 0)
+                return;
+            if (int.TryParse(input, out choice) && choice >= 1 && choice <= folders.Count)
+                break;
+            System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");
+        }
+        Folder selectedFolder = folders[choice - 1];
+        System.Console.WriteLine(folderService.ChangeFolder(userMail, selectedFolder));
+        System.Console.WriteLine("Pritisni bilo koju tipku...");
+        Console.ReadKey();
     }
     public static void ReplyToMail(MailService mailService, User sender, User receiver, Mail receivedMail)
     {

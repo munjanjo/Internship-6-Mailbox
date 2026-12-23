@@ -39,7 +39,7 @@ public static class MailMenu
                 default:
                     if (int.TryParse(input, out int choice) && choice >= 1 && choice <= folders.Count)
                     {
-                        FolderMenu.PrintFolderMails(user, folders[choice - 1], userMailService, mailService);
+                        FolderMenu.PrintFolderMails(user, folders[choice - 1], userMailService, mailService, folderService);
                     }
                     else
                     {
