@@ -5,7 +5,7 @@ using Mailbox.Data;
 public static class MailMenu
 {
 
-    public static void Print(User user, FolderService folderService, UserMailService userMailService)
+    public static void Print(User user, FolderService folderService, UserMailService userMailService, MailService mailService)
     {
         while (true)
         {
@@ -39,7 +39,7 @@ public static class MailMenu
                 default:
                     if (int.TryParse(input, out int choice) && choice >= 1 && choice <= folders.Count)
                     {
-                        FolderMenu.PrintFolderMails(user, folders[choice - 1], userMailService);
+                        FolderMenu.PrintFolderMails(user, folders[choice - 1], userMailService, mailService);
                     }
                     else
                     {

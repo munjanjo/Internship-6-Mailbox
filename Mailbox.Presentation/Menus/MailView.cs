@@ -6,7 +6,7 @@ using Mailbox.Domain.Services;
 
 public static class MailView
 {
-    public static void PrintMail(User user, Folder folder, UserMail userMail, UserMailService userMailService)
+    public static void PrintMail(User user, Folder folder, UserMail userMail, UserMailService userMailService, MailService mailService)
     {
         Console.Clear();
         Mail mail = userMail.Mail;
@@ -18,9 +18,9 @@ public static class MailView
             people.Append($"{p.FirstName} {p.LastName} <{p.Email}> ");
         }
         System.Console.WriteLine($"Posiljatelj:{mail.Sender.FirstName} {mail.Sender.LastName} <{mail.Sender.Email}>\n{(receivers.Count == 1 ? "Primatelj: " : "Primatelji: ")} {people}\nPoslano u: {mail.CreatedAt} \n{mail.Title} \n{mail.Text}\n");
-        PrintMailOptions();
+        PrintMailOptions(mailService, user, mail.Sender, mail);
     }
-    public static void PrintMailOptions()
+    public static void PrintMailOptions(MailService mailService, User sender, User receiver, Mail receivedMail)
     {
         while (true)
         {
@@ -34,7 +34,8 @@ public static class MailView
             switch (choice)
             {
                 case 1:
-                    break;
+                    ReplyToMail(mailService, sender, receiver, receivedMail);
+                    return;
                 case 2:
                     break;
                 case 3:
@@ -50,5 +51,34 @@ public static class MailView
                     break;
             }
         }
+    }
+    public static void ReplyToMail(MailService mailService, User sender, User receiver, Mail receivedMail)
+    {
+        if (receiver.Id == sender.Id)
+        {
+            System.Console.WriteLine("Ne mozes odgovoriti na vlastiti mail!");
+            System.Console.WriteLine("Pritisni bilo koju tipku...");
+            Console.ReadKey();
+            return;
+        }
+        string title = receivedMail.Title;
+        title = "Re: " + title;
+        List<string> lines = new List<string>();
+        System.Console.WriteLine("Unesi text(prazan red zaustavlja unos):");
+        while (true)
+        {
+
+            string line = Console.ReadLine() ?? "";
+            if (line == "/exit")
+                return;
+            if (line == "")
+                break;
+            lines.Add(line);
+        }
+        string text = string.Join("\n", lines);
+        string message = mailService.SendMail(sender.Id, [receiver.Email], title, text);
+        System.Console.WriteLine(message);
+        System.Console.WriteLine("Pritisni bilo koju tipku...");
+        Console.ReadKey();
     }
 }

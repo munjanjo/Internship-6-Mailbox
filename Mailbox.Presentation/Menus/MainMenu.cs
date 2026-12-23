@@ -24,7 +24,7 @@ public static class MainMenu
             switch (choice)
             {
                 case 1:
-                    MailMenu.Print(user, folderService, userMailService);
+                    MailMenu.Print(user, folderService, userMailService, mailService);
                     break;
                 case 2:
                     MailMenu.PrintNewMailMenu(user, userMailService, mailService);
