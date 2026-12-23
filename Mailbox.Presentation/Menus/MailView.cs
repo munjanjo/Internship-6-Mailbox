@@ -18,9 +18,9 @@ public static class MailView
             people.Append($"{p.FirstName} {p.LastName} <{p.Email}> ");
         }
         System.Console.WriteLine($"Posiljatelj:{mail.Sender.FirstName} {mail.Sender.LastName} <{mail.Sender.Email}>\n{(receivers.Count == 1 ? "Primatelj: " : "Primatelji: ")} {people}\nPoslano u: {mail.CreatedAt} \n{mail.Title} \n{mail.Text}\n");
-        PrintMailOptions(mailService, user, mail.Sender, mail);
+        PrintMailOptions(mailService, user, mail.Sender, mail, userMail, userMailService);
     }
-    public static void PrintMailOptions(MailService mailService, User sender, User receiver, Mail receivedMail)
+    public static void PrintMailOptions(MailService mailService, User sender, User receiver, Mail receivedMail, UserMail userMail, UserMailService userMailService)
     {
         while (true)
         {
@@ -37,7 +37,10 @@ public static class MailView
                     ReplyToMail(mailService, sender, receiver, receivedMail);
                     return;
                 case 2:
-                    break;
+                    System.Console.WriteLine(userMailService.FlagOrUnflagUserMail(userMail));
+                    System.Console.WriteLine("Pritisni bilo koju tipku...");
+                    Console.ReadKey();
+                    return;
                 case 3:
                     break;
                 case 4:

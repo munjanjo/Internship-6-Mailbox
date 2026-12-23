@@ -50,6 +50,16 @@ public class UserMailRepository(MailboxDbContext dbContext)
         userMail.IsRead = true;
         dbContext.SaveChanges();
     }
+    public void UnflagUserMail(UserMail userMail)
+    {
+        userMail.IsFlagged = false;
+        dbContext.SaveChanges();
+    }
+    public void FlagUserMail(UserMail userMail)
+    {
+        userMail.IsFlagged = true;
+        dbContext.SaveChanges();
+    }
 
 
 }

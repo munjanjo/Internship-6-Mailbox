@@ -41,4 +41,18 @@ public class UserMailService(UserMailRepository userMailRepository)
     {
         userMailRepository.MarkAsRead(userMail);
     }
+    public string FlagOrUnflagUserMail(UserMail userMail)
+    {
+        if (userMail.IsFlagged)
+        {
+            userMailRepository.UnflagUserMail(userMail);
+            return "Oznaka uklonjena.";
+        }
+
+        else
+        {
+            userMailRepository.FlagUserMail(userMail);
+            return "Oznaceno.";
+        }
+    }
 }
