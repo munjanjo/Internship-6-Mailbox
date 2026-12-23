@@ -5,17 +5,12 @@ using Mailbox.Domain.Services;
 
 public static class MainMenu
 {
-    public static void Print(User user, FolderService folderService, UserMailService userMailService, MailService mailService)
+    public static void Print(User user, FolderService folderService, UserMailService userMailService, MailService mailService, UserService userService)
     {
         while (true)
         {
             Console.Clear();
-            System.Console.WriteLine($"Prijavljen: {user.FirstName} {user.LastName}");
-            System.Console.WriteLine("Odaberi jednu od opcija:");
-            System.Console.WriteLine("1) Moji mailovi");
-            System.Console.WriteLine("2) Novi mail");
-            System.Console.WriteLine("3) Postavke profila");
-            System.Console.WriteLine("4) Odjava");
+            System.Console.WriteLine($"Prijavljen: {user.FirstName} {user.LastName}\nOdaberi jednu od opcija:\n1) Moji mailovi\n2) Novi mail\n3) Postavke profila\n4) Odjava");
             if (user.Role == UserRole.Admin)
             {
                 System.Console.WriteLine("5) Upravljanje korisnicima");
@@ -30,6 +25,7 @@ public static class MainMenu
                     MailMenu.PrintNewMailMenu(user, userMailService, mailService);
                     break;
                 case 3:
+                    SettingsMenu.Print(user, userService);
                     break;
                 case 4:
                     System.Console.WriteLine("Korisnik uspjesno odjavljen.");

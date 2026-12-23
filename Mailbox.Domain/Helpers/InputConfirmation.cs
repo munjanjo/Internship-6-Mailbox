@@ -6,7 +6,7 @@ public static class InputHelper
     {
         while (true)
         {
-            System.Console.Write($"{message} (y/n): ");
+            System.Console.Write($"{message} (y/n)?: ");
             string input = (Console.ReadLine() ?? "").Trim().ToLower();
 
             if (input == "y")

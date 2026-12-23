@@ -12,4 +12,11 @@ public class UserRepository(MailboxDbContext dbContext)
         dbContext.Users.Add(user);
         dbContext.SaveChanges();
     }
+    public void ChangeFirstNameAndLastName(User user, string firstName, string lastName)
+    {
+        user.FirstName = firstName;
+        user.LastName = lastName;
+        dbContext.Users.Update(user);
+        dbContext.SaveChanges();
+    }
 }

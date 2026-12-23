@@ -41,6 +41,10 @@ public static class DbContext
         MailboxDbContext dbContext = CreateDbContext();
         return new MailService(new MailRepository(dbContext), new UserRepository(dbContext), new FolderRepository(dbContext));
     }
+    public static UserService CreateUserService()
+    {
+        return new UserService(new UserRepository(CreateDbContext()));
+    }
 
 
 }

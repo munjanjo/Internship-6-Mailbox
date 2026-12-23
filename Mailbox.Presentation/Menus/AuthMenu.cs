@@ -7,7 +7,7 @@ public static class AuthMenu
 {
 
     public static void Print(AuthService authService, FolderService folderService,
-    UserMailService userMailService, MailService mailService)
+    UserMailService userMailService, MailService mailService, UserService userService)
     {
 
         while (true)
@@ -21,7 +21,7 @@ public static class AuthMenu
             switch (choice)
             {
                 case 1:
-                    Login(authService, folderService, userMailService, mailService);
+                    Login(authService, folderService, userMailService, mailService, userService);
                     break;
                 case 2:
                     Register(authService);
@@ -38,7 +38,7 @@ public static class AuthMenu
         }
     }
 
-    private static void Login(AuthService authService, FolderService folderService, UserMailService userMailService, MailService mailService)
+    private static void Login(AuthService authService, FolderService folderService, UserMailService userMailService, MailService mailService, UserService userService)
     {
         while (true)
         {
@@ -56,7 +56,7 @@ public static class AuthMenu
                 System.Console.WriteLine("Prijava je uspjesna!");
                 System.Console.WriteLine("Pristisni bilo koju tipku...");
                 Console.ReadKey();
-                MainMenu.Print(user, folderService, userMailService, mailService);
+                MainMenu.Print(user, folderService, userMailService, mailService, userService);
                 return;
             }
             else
