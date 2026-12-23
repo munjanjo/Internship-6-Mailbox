@@ -60,6 +60,16 @@ public class UserMailRepository(MailboxDbContext dbContext)
         userMail.IsFlagged = true;
         dbContext.SaveChanges();
     }
+    public void DeleteUserMail(UserMail userMail)
+    {
+        userMail.IsDeleted = true;
+        dbContext.SaveChanges();
+    }
+    public void MoveToTrash(UserMail userMail, int trashFolderId)
+    {
+        userMail.FolderId = trashFolderId;
+        dbContext.SaveChanges();
+    }
 
 
 }

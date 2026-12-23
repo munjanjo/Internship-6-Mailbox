@@ -46,6 +46,9 @@ public static class MailView
                     ChangeFolder(folderService, sender, userMail);
                     return;
                 case 4:
+                    System.Console.WriteLine(userMailService.DeleteUserMail(userMail, receivedMail.Title));
+                    System.Console.WriteLine("Pritisni bilo koju tipku...");
+                    Console.ReadKey();
                     return;
                 case 5:
                     return;

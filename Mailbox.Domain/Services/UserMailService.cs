@@ -1,10 +1,11 @@
 using Mailbox.Data;
 using Mailbox.Domain.Factories;
+using Mailbox.Domain.Helpers;
 using Mailbox.Domain.Repositories;
 
 namespace Mailbox.Domain.Services;
 
-public class UserMailService(UserMailRepository userMailRepository)
+public class UserMailService(UserMailRepository userMailRepository, FolderRepository folderRepository)
 {
     public int CountMails(Folder folder)
     {
@@ -54,5 +55,25 @@ public class UserMailService(UserMailRepository userMailRepository)
             userMailRepository.FlagUserMail(userMail);
             return "Oznaceno.";
         }
+    }
+    public string DeleteUserMail(UserMail userMail, string mailTitle)
+    {
+        Folder trash = folderRepository.GetFolderByType(userMail.UserId, FolderType.Smece);
+
+        if (userMail.FolderId != trash.Id)
+        {
+            if (!InputHelper.Confirm($"Zelis li premjestiti mail s naslovom: {mailTitle} u smece"))
+                return "Korisnik odustao.";
+
+            userMailRepository.MoveToTrash(userMail, trash.Id);
+            return $"Mail s naslovom {mailTitle} premjesten u Smece.";
+        }
+
+        if (InputHelper.Confirm($"Zelis li trajno izbrisati mail s naslovom: {mailTitle}"))
+        {
+            userMailRepository.DeleteUserMail(userMail);
+            return $"Trajno obrisan mail s naslovom: {mailTitle}";
+        }
+        return "Korisnik odustao.";
     }
 }

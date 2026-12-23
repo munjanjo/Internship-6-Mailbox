@@ -33,7 +33,8 @@ public static class DbContext
     }
     public static UserMailService CreateUserMailService()
     {
-        return new UserMailService(new UserMailRepository(CreateDbContext()));
+        MailboxDbContext dbContext = CreateDbContext();
+        return new UserMailService(new UserMailRepository(dbContext), new FolderRepository(dbContext));
     }
     public static MailService CreateMailService()
     {
