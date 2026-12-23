@@ -60,4 +60,50 @@ public static class MailMenu
         string message = folderService.ReadCommandAndExecute(Console.ReadLine(), user.Id);
         System.Console.WriteLine(message);
     }
+    public static void PrintNewMailMenu(User user, UserMailService userMailService, MailService mailService)
+    {
+        Console.Clear();
+        System.Console.WriteLine("Za izlaz u bilo kojem trenutku upisi \"/exit\"");
+        string? emailInput = null;
+        while (emailInput == null)
+        {
+            System.Console.WriteLine("Unesi posiljatelja (ako ih je vise odvoji zarezom (,)): ");
+            emailInput = Console.ReadLine();
+        }
+        if (emailInput == "/exit")
+            return;
+        List<string> emails = emailInput
+        .Split(',')
+        .Select(e => e.Trim().ToLower())
+        .Where(e => e != "")
+        .ToList();
+        string? title = null;
+        while (title == null)
+        {
+            System.Console.WriteLine("Unesi naslov:");
+            title = Console.ReadLine();
+        }
+        if (title == "/exit")
+            return;
+        List<string> lines = new List<string>();
+        System.Console.WriteLine("Unesi text(prazan redzaustavlja unos):");
+        while (true)
+        {
+
+            string line = Console.ReadLine() ?? "";
+            if (line == "/exit")
+                return;
+            if (line == "")
+                break;
+            lines.Add(line);
+        }
+        string text = string.Join("\n", lines);
+
+        string message = mailService.SendMail(user.Id, emails, title, text);
+
+        System.Console.WriteLine(message);
+
+        System.Console.WriteLine("Pritisni bilo koju tipku...");
+        Console.ReadKey();
+    }
 }

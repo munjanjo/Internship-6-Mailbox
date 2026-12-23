@@ -38,4 +38,8 @@ public class FolderRepository(MailboxDbContext dbContext)
             return true;
         return false;
     }
+    public Folder GetFolderByType(int userId, FolderType type)
+    {
+        return dbContext.Folders.First(f => f.UserId == userId && f.Type == type);
+    }
 }
