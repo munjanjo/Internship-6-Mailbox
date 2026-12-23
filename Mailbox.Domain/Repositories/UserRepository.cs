@@ -25,4 +25,10 @@ public class UserRepository(MailboxDbContext dbContext)
         dbContext.Users.Update(user);
         dbContext.SaveChanges();
     }
+    public void ChangeEmail(User user, string email)
+    {
+        user.Email = email;
+        dbContext.Users.Update(user);
+        dbContext.SaveChanges();
+    }
 }

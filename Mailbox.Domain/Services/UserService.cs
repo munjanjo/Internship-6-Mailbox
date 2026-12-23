@@ -43,4 +43,22 @@ public class UserService(UserRepository userRepository)
         }
         return "Korisnik odustao.";
     }
+    public string ChangeEmail(User user, string email)
+    {
+        email = email.Trim().ToLower();
+        if (email == user.Email)
+            return "Ne mozes promjeniti u isti email.";
+        if (!AuthService.IsValidEmail(email))
+            return "Email nije u ispravnom formatu!";
+        if (userRepository.GetUserByEmail(email) != null)
+            return "Korisnik s tim emailom već postoji!";
+        if (email.Length > 100)
+            return "Email ne smije biti duzi od 100 znakova!";
+        if (InputHelper.Confirm($"Jeste li sigurni da zelite promjeniti email u {email}"))
+        {
+            userRepository.ChangeEmail(user, email);
+            return "Email uspjesno promjenjen!";
+        }
+        return "Korisnik odustao.";
+    }
 }

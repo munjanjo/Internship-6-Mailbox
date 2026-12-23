@@ -41,7 +41,14 @@ public static class SettingsMenu
                     Console.ReadKey();
                     return;
                 case 3:
-                    break;
+                    Console.Write("Novi email: ");
+                    string email = Console.ReadLine() ?? "";
+                    if (email == "")
+                        return;
+                    System.Console.WriteLine(userService.ChangeEmail(user, email));
+                    System.Console.WriteLine("Pristisni bilo koju tipku...");
+                    Console.ReadKey();
+                    return;
                 case 4:
                     return;
                 default:
