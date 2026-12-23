@@ -30,8 +30,12 @@ public static class SettingsMenu
                 case 2:
                     Console.Write("Nova lozinka: ");
                     string password = Console.ReadLine() ?? "";
+                    if (password == "")
+                        return;
                     Console.Write("Potvrdi novu lozinku: ");
                     string confirmPassword = Console.ReadLine() ?? "";
+                    if (confirmPassword == "")
+                        return;
                     System.Console.WriteLine(userService.ChangePassword(user, password, confirmPassword));
                     System.Console.WriteLine("Pristisni bilo koju tipku...");
                     Console.ReadKey();
