@@ -26,10 +26,16 @@ public static class SettingsMenu
                     System.Console.WriteLine(userService.ChangeFirstNameAndLastName(user, firstName, lastName));
                     System.Console.WriteLine("Pristisni bilo koju tipku...");
                     Console.ReadKey();
-                    break;
+                    return;
                 case 2:
-
-                    break;
+                    Console.Write("Nova lozinka: ");
+                    string password = Console.ReadLine() ?? "";
+                    Console.Write("Potvrdi novu lozinku: ");
+                    string confirmPassword = Console.ReadLine() ?? "";
+                    System.Console.WriteLine(userService.ChangePassword(user, password, confirmPassword));
+                    System.Console.WriteLine("Pristisni bilo koju tipku...");
+                    Console.ReadKey();
+                    return;
                 case 3:
                     break;
                 case 4:

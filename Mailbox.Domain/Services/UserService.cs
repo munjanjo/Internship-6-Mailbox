@@ -21,4 +21,26 @@ public class UserService(UserRepository userRepository)
 
 
     }
+    public string ChangePassword(User user, string password, string confirmPassword)
+    {
+        if (password != confirmPassword)
+        {
+            return "Lozinke nisu jednake";
+        }
+        if (password.Length < 8 || !password.Any(char.IsLetter) || !password.Any(char.IsDigit))
+        {
+            return "Lozinka mora biti najmanje 8 znakova duljine, te najmanje 1 slovo i 1 broj!";
+        }
+        if (BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
+        {
+            return "Ne mozes promjeniti u istu lozinku";
+        }
+        string hashPassword = BCrypt.Net.BCrypt.HashPassword(password);
+        if (InputHelper.Confirm($"Jeste li sigurni da zelite promjeniti lozinku"))
+        {
+            userRepository.ChangePassword(user, hashPassword);
+            return "Lozinka uspjesno promjenjena!";
+        }
+        return "Korisnik odustao.";
+    }
 }

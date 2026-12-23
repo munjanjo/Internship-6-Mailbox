@@ -19,4 +19,10 @@ public class UserRepository(MailboxDbContext dbContext)
         dbContext.Users.Update(user);
         dbContext.SaveChanges();
     }
+    public void ChangePassword(User user, string hashPassword)
+    {
+        user.PasswordHash = hashPassword;
+        dbContext.Users.Update(user);
+        dbContext.SaveChanges();
+    }
 }
