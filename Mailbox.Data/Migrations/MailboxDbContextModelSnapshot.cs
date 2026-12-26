@@ -29,6 +29,7 @@ namespace Mailbox.Data.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 100L, null, null, null, null, null);
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -53,6 +54,116 @@ namespace Mailbox.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Folders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Inbox",
+                            Type = 0,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Poslano",
+                            Type = 1,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Oznaceno",
+                            Type = 2,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Smece",
+                            Type = 3,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Inbox",
+                            Type = 0,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Poslano",
+                            Type = 1,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Oznaceno",
+                            Type = 2,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Smece",
+                            Type = 3,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Inbox",
+                            Type = 0,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Poslano",
+                            Type = 1,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Oznaceno",
+                            Type = 2,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Name = "Smece",
+                            Type = 3,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        });
                 });
 
             modelBuilder.Entity("Mailbox.Data.Mail", b =>
@@ -62,6 +173,7 @@ namespace Mailbox.Data.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 100L, null, null, null, null, null);
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -86,6 +198,98 @@ namespace Mailbox.Data.Migrations
                     b.HasIndex("SenderId");
 
                     b.ToTable("Mails");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 2,
+                            Text = "Bok Marko, jesi li poceo s projektom?",
+                            Title = "Projekt",
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 26, 11, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 3,
+                            Text = "Jesam.",
+                            Title = "Projekt",
+                            UpdatedAt = new DateTime(2026, 12, 26, 11, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 12, 26, 12, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 2,
+                            Text = "Super!",
+                            Title = "Projekt",
+                            UpdatedAt = new DateTime(2026, 12, 26, 12, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 12, 26, 13, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 3,
+                            Text = "javi kad zavrsis.",
+                            Title = "Projekt",
+                            UpdatedAt = new DateTime(2026, 12, 26, 13, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 12, 26, 14, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 2,
+                            Text = "Gotovo je.",
+                            Title = "Projekt",
+                            UpdatedAt = new DateTime(2026, 12, 26, 14, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 12, 26, 15, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 1,
+                            Text = "Dobrodosli!",
+                            Title = "Dobrodosli",
+                            UpdatedAt = new DateTime(2026, 12, 26, 15, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 12, 26, 16, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 3,
+                            Text = "U 5?",
+                            Title = "Kava?",
+                            UpdatedAt = new DateTime(2026, 12, 26, 16, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 12, 26, 17, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 2,
+                            Text = "Moze",
+                            Title = "Kava?",
+                            UpdatedAt = new DateTime(2026, 12, 26, 17, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 12, 26, 18, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 1,
+                            Text = "Promijeni lozinku.",
+                            Title = "Lozinka",
+                            UpdatedAt = new DateTime(2026, 12, 26, 18, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 12, 26, 19, 25, 0, 0, DateTimeKind.Utc),
+                            SenderId = 2,
+                            Text = "Kad je sastanak?",
+                            Title = "Sastanak",
+                            UpdatedAt = new DateTime(2026, 12, 26, 19, 25, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Mailbox.Data.User", b =>
@@ -95,6 +299,7 @@ namespace Mailbox.Data.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 100L, null, null, null, null, null);
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -131,6 +336,41 @@ namespace Mailbox.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@gmail.com",
+                            FirstName = "Ivo",
+                            LastName = "Ivic",
+                            PasswordHash = "$2b$11$G40Y5D44mCmZy2CC6yBJW.J6go./4iAe2MuxkcWf8QZy1AbtVRYuS",
+                            Role = 1,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Email = "ana@gmail.com",
+                            FirstName = "Ana",
+                            LastName = "Horvat",
+                            PasswordHash = "$2b$11$G40Y5D44mCmZy2CC6yBJW.J6go./4iAe2MuxkcWf8QZy1AbtVRYuS",
+                            Role = 0,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            Email = "marko@gmail.com",
+                            FirstName = "Marko",
+                            LastName = "Maric",
+                            PasswordHash = "$2b$11$G40Y5D44mCmZy2CC6yBJW.J6go./4iAe2MuxkcWf8QZy1AbtVRYuS",
+                            Role = 0,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Mailbox.Data.UserMail", b =>
@@ -140,6 +380,7 @@ namespace Mailbox.Data.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("Id"), 100L, null, null, null, null, null);
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -177,12 +418,287 @@ namespace Mailbox.Data.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("UserMails");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 6,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 1,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 9,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 1,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 10,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 2,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 5,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 2,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 6,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 3,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 9,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 3,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 10,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 4,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 5,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 4,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 6,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 5,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 9,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = false,
+                            IsSender = false,
+                            MailId = 5,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 2,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 6,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 5,
+                            IsDeleted = false,
+                            IsFlagged = true,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 6,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 12,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 6,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 10,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 7,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 15,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 5,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = false,
+                            MailId = 7,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 16,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 6,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 8,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 17,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 9,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = false,
+                            IsSender = false,
+                            MailId = 8,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 18,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 2,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 9,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 19,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 9,
+                            IsDeleted = false,
+                            IsFlagged = true,
+                            IsRead = false,
+                            IsSender = false,
+                            MailId = 9,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 20,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 6,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = true,
+                            IsSender = true,
+                            MailId = 10,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CreatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            FolderId = 1,
+                            IsDeleted = false,
+                            IsFlagged = false,
+                            IsRead = false,
+                            IsSender = false,
+                            MailId = 10,
+                            UpdatedAt = new DateTime(2026, 12, 26, 10, 25, 0, 0, DateTimeKind.Utc),
+                            UserId = 1
+                        });
                 });
 
             modelBuilder.Entity("Mailbox.Data.Folder", b =>
                 {
                     b.HasOne("Mailbox.Data.User", "User")
-                        .WithMany()
+                        .WithMany("Folders")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -231,6 +747,11 @@ namespace Mailbox.Data.Migrations
             modelBuilder.Entity("Mailbox.Data.Mail", b =>
                 {
                     b.Navigation("UserMails");
+                });
+
+            modelBuilder.Entity("Mailbox.Data.User", b =>
+                {
+                    b.Navigation("Folders");
                 });
 #pragma warning restore 612, 618
         }

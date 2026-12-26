@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-
+using Mailbox.Data.Seed;
 namespace Mailbox.Data;
 
 public class MailboxDbContext(DbContextOptions<MailboxDbContext> options) : DbContext(options)
@@ -29,5 +29,12 @@ public class MailboxDbContext(DbContextOptions<MailboxDbContext> options) : DbCo
         modelBuilder.Entity<UserMail>().HasOne(um => um.Mail).WithMany(m => m.UserMails).HasForeignKey(um => um.MailId).OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<UserMail>().HasOne(um => um.User).WithMany().HasForeignKey(um => um.UserId).OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<UserMail>().HasOne(um => um.Folder).WithMany().HasForeignKey(um => um.FolderId).OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<User>().Property(u => u.Id).HasIdentityOptions(startValue: 100);
+        modelBuilder.Entity<Folder>().Property(f => f.Id).HasIdentityOptions(startValue: 100);
+        modelBuilder.Entity<Mail>().Property(m => m.Id).HasIdentityOptions(startValue: 100);
+        modelBuilder.Entity<UserMail>().Property(um => um.Id).HasIdentityOptions(startValue: 100);
+
+        modelBuilder.Seed();
     }
 }

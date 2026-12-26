@@ -45,6 +45,11 @@ public static class DbContext
     {
         return new UserService(new UserRepository(CreateDbContext()));
     }
+    public static void MigrateDatabase()
+    {
+        using MailboxDbContext dbContext = CreateDbContext();
+        dbContext.Database.Migrate();
+    }
 
 
 }
