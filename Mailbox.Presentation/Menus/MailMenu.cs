@@ -53,9 +53,11 @@ public static class MailMenu
     }
     public static void CommandWindow(User user, FolderService folderService)
     {
+        Console.Clear();
         System.Console.WriteLine("Dostupne komande:");
         System.Console.WriteLine("stvori mapu 'ime mape'");
         System.Console.WriteLine("izbrisi mapu 'ime mape'");
+        System.Console.WriteLine("0 za odustajanje");
         System.Console.Write("> ");
         string message = folderService.ReadCommandAndExecute(Console.ReadLine(), user.Id);
         System.Console.WriteLine(message);

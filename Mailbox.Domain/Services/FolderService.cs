@@ -13,6 +13,8 @@ public class FolderService(FolderRepository folderRepository)
     }
     public string ReadCommandAndExecute(string? command, int userId)
     {
+        if (command == "0")
+            return "korisnik odustao";
         if (command == null)
             return "Morate unjeti komandu";
         string[] commandSplit = command.Split(" ");

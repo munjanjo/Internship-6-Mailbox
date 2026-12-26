@@ -43,8 +43,10 @@ public static class AdminMenu
     private static void PickUserToDelete(UserService userService, User user)
     {
 
-        System.Console.Write("Unesi id korisinka kojeg zelis izbrisati: ");
+        System.Console.Write("Unesi id korisinka kojeg zelis izbrisati(0 za povratak): ");
         int.TryParse(Console.ReadLine(), out int userId);
+        if (userId == 0)
+            return;
         System.Console.WriteLine(userService.DeleteUserById(userId, user));
         System.Console.WriteLine("Pristisni bilo koju tipku...");
         Console.ReadKey();
@@ -65,8 +67,10 @@ public static class AdminMenu
     }
     private static void PickUserToChangeEmail(UserService userService)
     {
-        System.Console.Write("Unesi id korisinka kojem zelis promjeniti email: ");
+        System.Console.Write("Unesi id korisinka kojem zelis promjeniti email (0 za povratak): ");
         int.TryParse(Console.ReadLine(), out int userId);
+        if (userId == 0)
+            return;
         User? user = userService.GetUserById(userId);
         if (user == null)
         {
@@ -83,8 +87,10 @@ public static class AdminMenu
     }
     private static void PickUserToDemoteOrPromote(UserService userService, User currentUser)
     {
-        System.Console.Write("Unesi id korisinka kojem zelis promjeniti rolu: ");
+        System.Console.Write("Unesi id korisinka kojem zelis promjeniti rolu(0 za povratak): ");
         int.TryParse(Console.ReadLine(), out int userId);
+        if (userId == 0)
+            return;
         if (userId == currentUser.Id)
         {
             System.Console.WriteLine("Ne mozes promijeniti vlastitu rolu!");
