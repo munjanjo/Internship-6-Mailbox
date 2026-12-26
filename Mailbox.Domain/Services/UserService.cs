@@ -85,4 +85,25 @@ public class UserService(UserRepository userRepository)
     {
         return userRepository.GetUserById(userId);
     }
+    public string ChangeRole(User user)
+    {
+        if (user.Role == UserRole.Admin)
+        {
+            if (InputHelper.Confirm($"Jeste li sigurni da zelite maknuti admina korisniku {user.FirstName} {user.LastName}"))
+            {
+                userRepository.ChangeRole(user, UserRole.User);
+                return "Korisnik uspjesno degradiran.";
+            }
+            return "Korisnik odustao.";
+        }
+        else
+        {
+            if (InputHelper.Confirm($"Jeste li sigurni da zelite dati admina korisniku {user.FirstName} {user.LastName}"))
+            {
+                userRepository.ChangeRole(user, UserRole.Admin);
+                return "Korisnik uspjesno promoviran.";
+            }
+            return "Korisnik odustao.";
+        }
+    }
 }

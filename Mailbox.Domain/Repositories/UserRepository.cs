@@ -44,4 +44,10 @@ public class UserRepository(MailboxDbContext dbContext)
         dbContext.Users.Remove(user);
         dbContext.SaveChanges();
     }
+    public void ChangeRole(User user, UserRole userRole)
+    {
+        user.Role = userRole;
+        dbContext.Users.Update(user);
+        dbContext.SaveChanges();
+    }
 }

@@ -26,7 +26,8 @@ public static class AdminMenu
                     PickUserToChangeEmail(userService);
                     break;
                 case 3:
-
+                    PrintAllUsers(userService);
+                    PickUserToDemoteOrPromote(userService, user);
                     break;
                 case 4:
                     System.Console.WriteLine("Povratak.");
@@ -77,6 +78,29 @@ public static class AdminMenu
         System.Console.Write("Unesi novi email: ");
         string email = Console.ReadLine() ?? "";
         System.Console.WriteLine(userService.ChangeEmail(user, email));
+        System.Console.WriteLine("Pristisni bilo koju tipku...");
+        Console.ReadKey();
+    }
+    private static void PickUserToDemoteOrPromote(UserService userService, User currentUser)
+    {
+        System.Console.Write("Unesi id korisinka kojem zelis promjeniti rolu: ");
+        int.TryParse(Console.ReadLine(), out int userId);
+        if (userId == currentUser.Id)
+        {
+            System.Console.WriteLine("Ne mozes promijeniti vlastitu rolu!");
+            System.Console.WriteLine("Pristisni bilo koju tipku...");
+            Console.ReadKey();
+            return;
+        }
+        User? user = userService.GetUserById(userId);
+        if (user == null)
+        {
+            System.Console.WriteLine("Ne postoji korisnik s tim id.");
+            System.Console.WriteLine("Pristisni bilo koju tipku...");
+            Console.ReadKey();
+            return;
+        }
+        System.Console.WriteLine(userService.ChangeRole(user));
         System.Console.WriteLine("Pristisni bilo koju tipku...");
         Console.ReadKey();
     }
