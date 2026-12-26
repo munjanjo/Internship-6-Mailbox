@@ -5,7 +5,7 @@ using Mailbox.Domain.Services;
 
 public static class MainMenu
 {
-    public static void Print(User user, FolderService folderService, UserMailService userMailService, MailService mailService, UserService userService)
+    public static void Print(User user, FolderService folderService, UserMailService userMailService, MailService mailService, UserService userService, StatsService statsService)
     {
         while (true)
         {
@@ -33,7 +33,7 @@ public static class MainMenu
                     Console.ReadKey();
                     return;
                 case 5 when user.Role == UserRole.Admin:
-                    AdminMenu.Print(userService, user);
+                    AdminMenu.Print(userService, user, statsService);
                     break;
                 default:
                     System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");

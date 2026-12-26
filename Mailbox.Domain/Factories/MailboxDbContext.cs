@@ -50,6 +50,9 @@ public static class DbContext
         using MailboxDbContext dbContext = CreateDbContext();
         dbContext.Database.Migrate();
     }
-
+    public static StatsService CreateStatsService()
+    {
+        return new StatsService(new StatsRepository(CreateDbContext()));
+    }
 
 }

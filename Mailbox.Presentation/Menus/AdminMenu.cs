@@ -6,14 +6,14 @@ namespace Mailbox.Presentation;
 public static class AdminMenu
 {
 
-    public static void Print(UserService userService, User user)
+    public static void Print(UserService userService, User user, StatsService statsService)
     {
 
         while (true)
         {
             Console.Clear();
             System.Console.WriteLine("Odaberi jednu od opcija:");
-            System.Console.WriteLine("1) Brisanje korisnika\n2) Uredivanje emaila\n3) Promjena role\n4) Povratak");
+            System.Console.WriteLine("1) Brisanje korisnika\n2) Uredivanje emaila\n3) Promjena role\n4) Statistika\n5) Povratak");
             int.TryParse(Console.ReadLine(), out int choice);
             switch (choice)
             {
@@ -30,6 +30,9 @@ public static class AdminMenu
                     PickUserToDemoteOrPromote(userService, user);
                     break;
                 case 4:
+                    StatsMenu.Print(statsService);
+                    break;
+                case 5:
                     System.Console.WriteLine("Povratak.");
                     return;
                 default:
