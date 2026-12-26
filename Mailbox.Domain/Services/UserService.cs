@@ -81,4 +81,8 @@ public class UserService(UserRepository userRepository)
         }
         return "Korisnik odustao";
     }
+    public User? GetUserById(int userId)
+    {
+        return userRepository.GetUserById(userId);
+    }
 }

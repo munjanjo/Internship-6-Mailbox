@@ -22,7 +22,8 @@ public static class AdminMenu
                     PickUserToDelete(userService, user);
                     break;
                 case 2:
-
+                    PrintAllUsers(userService);
+                    PickUserToChangeEmail(userService);
                     break;
                 case 3:
 
@@ -40,6 +41,7 @@ public static class AdminMenu
     }
     private static void PickUserToDelete(UserService userService, User user)
     {
+
         System.Console.Write("Unesi id korisinka kojeg zelis izbrisati: ");
         int.TryParse(Console.ReadLine(), out int userId);
         System.Console.WriteLine(userService.DeleteUserById(userId, user));
@@ -48,6 +50,7 @@ public static class AdminMenu
     }
     private static void PrintAllUsers(UserService userService)
     {
+        Console.Clear();
         List<User>? allUsers = userService.GetAllUsers();
         if (allUsers == null || allUsers.Count == 0)
         {
@@ -58,5 +61,23 @@ public static class AdminMenu
         {
             System.Console.WriteLine($"{user.Id}) {user.FirstName} {user.LastName} <{user.Email}> {user.Role}");
         }
+    }
+    private static void PickUserToChangeEmail(UserService userService)
+    {
+        System.Console.Write("Unesi id korisinka kojem zelis promjeniti email: ");
+        int.TryParse(Console.ReadLine(), out int userId);
+        User? user = userService.GetUserById(userId);
+        if (user == null)
+        {
+            System.Console.WriteLine("Ne postoji korisnik s tim id.");
+            System.Console.WriteLine("Pristisni bilo koju tipku...");
+            Console.ReadKey();
+            return;
+        }
+        System.Console.Write("Unesi novi email: ");
+        string email = Console.ReadLine() ?? "";
+        System.Console.WriteLine(userService.ChangeEmail(user, email));
+        System.Console.WriteLine("Pristisni bilo koju tipku...");
+        Console.ReadKey();
     }
 }
