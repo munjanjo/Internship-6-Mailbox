@@ -1,0 +1,62 @@
+using Mailbox.Domain.Services;
+using Mailbox.Data;
+namespace Mailbox.Presentation;
+
+
+public static class AdminMenu
+{
+
+    public static void Print(UserService userService, User user)
+    {
+
+        while (true)
+        {
+            Console.Clear();
+            System.Console.WriteLine("Odaberi jednu od opcija:");
+            System.Console.WriteLine("1) Brisanje korisnika\n2) Uredivanje emaila\n3) Promjena role\n4) Povratak");
+            int.TryParse(Console.ReadLine(), out int choice);
+            switch (choice)
+            {
+                case 1:
+                    PrintAllUsers(userService);
+                    PickUserToDelete(userService, user);
+                    break;
+                case 2:
+
+                    break;
+                case 3:
+
+                    break;
+                case 4:
+                    System.Console.WriteLine("Povratak.");
+                    return;
+                default:
+                    System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");
+                    System.Console.WriteLine("Pristisni bilo koju tipku...");
+                    Console.ReadKey();
+                    break;
+            }
+        }
+    }
+    private static void PickUserToDelete(UserService userService, User user)
+    {
+        System.Console.Write("Unesi id korisinka kojeg zelis izbrisati: ");
+        int.TryParse(Console.ReadLine(), out int userId);
+        System.Console.WriteLine(userService.DeleteUserById(userId, user));
+        System.Console.WriteLine("Pristisni bilo koju tipku...");
+        Console.ReadKey();
+    }
+    private static void PrintAllUsers(UserService userService)
+    {
+        List<User>? allUsers = userService.GetAllUsers();
+        if (allUsers == null || allUsers.Count == 0)
+        {
+            System.Console.WriteLine("Nema niti jedan korisnik!");
+            return;
+        }
+        foreach (var user in allUsers)
+        {
+            System.Console.WriteLine($"{user.Id}) {user.FirstName} {user.LastName} <{user.Email}> {user.Role}");
+        }
+    }
+}

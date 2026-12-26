@@ -53,7 +53,7 @@ public static class FolderMenu
                 continue;
             }
 
-            MailView.PrintMail(user, folder, userMail, userMailService, mailService, folderService);
+            MailView.PrintMail(user, userMail, userMailService, mailService, folderService);
         }
     }
 

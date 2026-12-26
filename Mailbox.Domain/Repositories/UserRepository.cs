@@ -31,4 +31,17 @@ public class UserRepository(MailboxDbContext dbContext)
         dbContext.Users.Update(user);
         dbContext.SaveChanges();
     }
+    public List<User>? GetAllUsers()
+    {
+        return dbContext.Users.OrderBy(u => u.Email).ToList();
+    }
+    public User? GetUserById(int userId)
+    {
+        return dbContext.Users.FirstOrDefault(u => u.Id == userId);
+    }
+    public void DeleteUser(User user)
+    {
+        dbContext.Users.Remove(user);
+        dbContext.SaveChanges();
+    }
 }

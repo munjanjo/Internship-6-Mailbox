@@ -33,6 +33,7 @@ public static class MainMenu
                     Console.ReadKey();
                     return;
                 case 5 when user.Role == UserRole.Admin:
+                    AdminMenu.Print(userService, user);
                     break;
                 default:
                     System.Console.WriteLine("Krivi unos! Pokusaj ponovo.");

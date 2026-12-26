@@ -3,11 +3,10 @@ namespace Mailbox.Presentation;
 using System.Text;
 using Mailbox.Data;
 using Mailbox.Domain.Services;
-using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
 public static class MailView
 {
-    public static void PrintMail(User user, Folder folder, UserMail userMail, UserMailService userMailService, MailService mailService, FolderService folderService)
+    public static void PrintMail(User user, UserMail userMail, UserMailService userMailService, MailService mailService, FolderService folderService)
     {
         Console.Clear();
         Mail mail = userMail.Mail;

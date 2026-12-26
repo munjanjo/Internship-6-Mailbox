@@ -61,4 +61,24 @@ public class UserService(UserRepository userRepository)
         }
         return "Korisnik odustao.";
     }
+    public List<User>? GetAllUsers()
+    {
+        return userRepository.GetAllUsers();
+    }
+    public string DeleteUserById(int userId, User currentUser)
+    {
+        if (currentUser.Id == userId)
+        {
+            return "Ne mozes obrisati sam sebe (admina)";
+        }
+        User? user = userRepository.GetUserById(userId);
+        if (user == null)
+            return "Ne postoji korisnik s tim ID.";
+        if (InputHelper.Confirm($"Zelis li zauvijek obrisati korsinika {user.FirstName} {user.LastName} <{user.Email}>"))
+        {
+            userRepository.DeleteUser(user);
+            return "Korisnik uspjesno obrisan";
+        }
+        return "Korisnik odustao";
+    }
 }
