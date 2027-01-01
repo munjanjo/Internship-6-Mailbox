@@ -33,6 +33,10 @@ public class AuthService(UserRepository userRepository)
         {
             return "Email nije u ispravnom formatu!";
         }
+        if (firstName.Length > 30 || lastName.Length > 30)
+            return "Ime i prezime ne smiju biti dulji od 30 znakova!";
+        if (email.Length > 100)
+            return "Email ne smije biti duzi od 100 znakova!";
         if (password != confirmPassword)
         {
             return "Lozinke nisu jednake";
