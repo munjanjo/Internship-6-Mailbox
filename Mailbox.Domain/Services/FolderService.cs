@@ -78,6 +78,7 @@ public class FolderService(FolderRepository folderRepository)
         if (InputHelper.Confirm($"Da li zelite premjestiti mail u {folder.Name}"))
         {
             folderRepository.ChangeFolder(userMail.Id, folder.Id);
+            userMail.FolderId = folder.Id;
             return $"Uspjesno premjesteno u mapu {folder.Name}";
         }
         else
